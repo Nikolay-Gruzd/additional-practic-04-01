@@ -1,20 +1,6 @@
 export type DecksApiRes = {
   items: [
-    {
-      isFavorite: boolean
-      author: {
-        id: string
-        name: string
-      }
-      id: string
-      userId: string
-      name: string
-      isPrivate: boolean
-      cover: string
-      created: string
-      updated: string
-      cardsCount: number
-    },
+    Deck
   ]
   pagination: {
     currentPage: number
@@ -22,4 +8,20 @@ export type DecksApiRes = {
     totalPages: number
     totalItems: number
   }
+}
+
+export type Deck = {
+  isFavorite: boolean
+  author: {
+    id: string
+    name: string
+  }
+  id: string
+  userId: string
+  name: string
+  isPrivate: boolean
+  cover: string
+  created: string
+  updated: string
+  cardsCount: number
 }
