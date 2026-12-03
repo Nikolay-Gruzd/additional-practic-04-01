@@ -1,21 +1,10 @@
-export type DecksApiRes = {
-  items: [
-    Deck
-  ]
-  pagination: {
-    currentPage: number
-    itemsPerPage: number
-    totalPages: number
-    totalItems: number
-  }
+export type Author = {
+  id: string
+  name: string
 }
-
 export type Deck = {
   isFavorite: boolean
-  author: {
-    id: string
-    name: string
-  }
+  author: Author
   id: string
   userId: string
   name: string
@@ -24,4 +13,22 @@ export type Deck = {
   created: string
   updated: string
   cardsCount: number
+}
+
+export type AddDeckResponse = Omit<Deck, "isFavorite" | "author">
+
+export type Pagination = {
+  currentPage: number
+  itemsPerPage: number
+  totalPages: number
+  totalItems: number
+}
+
+export type FetchDecksResponse = {
+  items: Deck[]
+  pagination: Pagination
+}
+
+export type AddDeckParams = {
+  name: string
 }

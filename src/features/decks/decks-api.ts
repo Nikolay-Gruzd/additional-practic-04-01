@@ -1,5 +1,5 @@
 import axios from 'axios'
-import { DecksApiRes } from './decks-api.types'
+import { AddDeckParams, Deck, FetchDecksResponse } from './decks-api.types'
 
 export const instance = axios.create({
   baseURL: 'https://api.flashcards.andrii.es',
@@ -10,6 +10,9 @@ export const instance = axios.create({
 
 export const decksApi = {
   fetchDecks() {
-    return instance.get<DecksApiRes>('/v2/decks')
+    return instance.get<FetchDecksResponse>('/v2/decks')
+  },
+  addDeck(params: AddDeckParams) {
+    return instance.post<Deck>('/v1/decks', params)
   }
 }

@@ -13,20 +13,21 @@ export const decksReducer = (state: DecksState = initialState, action: DecksActi
   switch (action.type) {
     case 'DECKS/SET-DECKS':
       return { ...state, decks: action.decks }
+    case 'DECKS/ADD-DECK':
+      return { ...state, decks: [action.deck, ...state.decks ] }
     default:
       return state
   }
 }
 
-type DecksActions = ReturnType<typeof setDecksAC>
+type DecksActions = ReturnType<typeof setDecksAC> | ReturnType<typeof addDecksAC>
 
 export const setDecksAC = (decks: Deck[]) => ({
   type: 'DECKS/SET-DECKS' as const,
   decks,
 })
 
-// 1. Написать action creator (setDecksAC)
-// 2. Написать case в reducer для этого action
-// 3. Задиспатчить action в компоненте DecksList
-// 4. Получить decks из redux state в компоненте DecksList
-// 5. Отрендерить decks, используя компонент DecksList
+export const addDecksAC = (deck: Deck) => ({
+  type: 'DECKS/ADD-DECK' as const,
+  deck,
+})
