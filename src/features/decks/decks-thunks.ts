@@ -10,7 +10,7 @@ export const fetchDecksTC = () => (dispatch: Dispatch) => {
 }
 
 export const addDecksTC = (params: AddDeckParams) => (dispatch: Dispatch) => {
-  decksApi.addDeck(params).then((res) => {
+  return decksApi.addDeck(params).then((res) => {
     dispatch(addDecksAC(res.data))
   })
 }

@@ -12,6 +12,7 @@ export const AddNewDeckForm = () => {
 
   const {
     register,
+    reset,
     handleSubmit,
     formState: { errors },
   } = useForm<FormValues>({
@@ -21,7 +22,7 @@ export const AddNewDeckForm = () => {
   })
 
   const onSubmit = (data: FormValues) => {
-    dispatch(addDecksTC(data))
+    dispatch(addDecksTC(data)).then(() => {reset()})
   }
 
   return (
